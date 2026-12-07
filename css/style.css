@@ -1,0 +1,412 @@
+/* ==========================================
+   CampusConnect - shared stylesheet
+   Used by: index, events, clubs, contact
+   ========================================== */
+
+
+/* ---------- 1. COLOUR VARIABLES ---------- */
+:root {
+  --primary: #1E3A8A;     /* deep navy blue */
+  --secondary: #F59E0B;   /* amber / gold */
+  --accent: #F43F5E;      /* coral */
+
+  --light: #F3F4F6;       /* page background */
+  --white: #FFFFFF;
+  --text: #1F2937;        /* body text */
+  --grey: #6B7280;        /* small details */
+
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+
+/* ---------- 2. BASE STYLES ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background-color: var(--light);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;   /* keeps footer at the bottom */
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Poppins for headings */
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  color: var(--primary);
+  line-height: 1.3;
+}
+
+h1 { font-size: 40px; }
+h2 { font-size: 30px; }
+h3 { font-size: 20px; }
+
+/* Inter for form fields */
+input, textarea, select {
+  font-family: var(--font-body);
+}
+
+/* Centered content box used on every page */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section {
+  padding: 40px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+
+/* ---------- 3. NAVBAR ---------- */
+header {
+  background-color: var(--primary);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--secondary);
+}
+
+.logo-img {
+  height: 90px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+.nav-links a {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  color: var(--white);
+  text-decoration: none;
+  padding-bottom: 4px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--secondary);
+  border-bottom: 2px solid var(--secondary);
+}
+
+
+/* ---------- 4. BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  padding: 10px 22px;
+  background-color: var(--secondary);
+  color: var(--primary);
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: var(--accent);
+  color: var(--white);
+}
+
+
+/* ---------- 5. BADGES / TAGS ---------- */
+.badge {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  color: var(--white);
+}
+
+.badge-new {
+  background-color: var(--accent);
+}
+
+.badge-event {
+  background-color: var(--primary);
+}
+
+
+/* ---------- 6. CARDS (events, clubs, notices) ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.event-card,
+.club-card,
+.notice-card {
+  background-color: var(--white);
+  padding: 20px;
+  border-top: 4px solid var(--secondary);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.event-card h3,
+.club-card h3,
+.notice-card h3 {
+  margin-bottom: 8px;
+}
+
+.event-card p,
+.club-card p,
+.notice-card p {
+  margin-bottom: 12px;
+}
+
+/* picture at the top of a card */
+.card-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+/* date, venue, time lines */
+.event-details {
+  font-size: 14px;
+  color: var(--grey);
+}
+
+
+/* ---------- 7. PAGE HEADING (events, clubs, contact) ---------- */
+.page-header {
+  text-align: center;
+  padding-top: 40px;
+}
+
+.page-header p {
+  color: var(--grey);
+  margin-top: 5px;
+}
+
+
+/* ---------- 8. FOOTER ---------- */
+footer {
+  background-color: var(--primary);
+  color: var(--white);
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 40px;
+}
+
+footer p {
+  font-size: 14px;
+}
+
+
+/* ==========================================
+   PAGE-SPECIFIC STYLES
+   (added one page at a time)
+   ========================================== */
+
+/* ---------- HOME PAGE (index.html) ---------- */
+.hero {
+  background-color: var(--primary);
+  /* navy tint over the campus photo so white text stays readable */
+  background-image: linear-gradient(rgba(30, 58, 138, 0.5), rgba(30, 58, 138, 0.5)), url('../images/campus.jpg');
+  background-size: cover;
+  background-position: center;
+  color: var(--white);
+  text-align: center;
+  padding: 80px 0;
+}
+
+.hero h1 {
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.hero .btn {
+  margin: 5px;
+}
+
+.view-all {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.quick-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.quick-link {
+  display: block;
+  background-color: var(--primary);
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.quick-link:hover {
+  background-color: var(--accent);
+}
+
+
+/* ---------- EVENTS PAGE (events.html) ---------- */
+/* No extra styles needed: uses the shared .page-header and .event-card */
+
+
+/* ---------- CLUBS PAGE (clubs.html) ---------- */
+/* No extra styles needed: uses the shared .page-header and .club-card */
+
+
+/* ---------- CONTACT PAGE (contact.html) ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.form-box,
+.info-box {
+  background-color: var(--white);
+  padding: 25px;
+  border-top: 4px solid var(--secondary);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.form-box h2,
+.info-box h2 {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #CCCCCC;
+  border-radius: 6px;
+}
+
+.form-group textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: 2px solid var(--secondary);
+}
+
+.info-box p {
+  margin-bottom: 8px;
+}
+
+.info-box a {
+  color: var(--primary);
+}
+
+
+/* ==========================================
+   RESPONSIVE (media queries)
+   ========================================== */
+
+/* Tablet */
+@media (max-width: 900px) {
+  .card-grid,
+  .quick-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  h1 { font-size: 30px; }
+  h2 { font-size: 24px; }
+
+  .card-grid,
+  .quick-links {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 50px 0;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-links {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
